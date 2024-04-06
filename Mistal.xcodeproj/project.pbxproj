@@ -18,7 +18,6 @@
 		969C8F372BC1866600526DFA /* style_predict_f16_256.tflite in Resources */ = {isa = PBXBuildFile; fileRef = 969C8F332BC1866600526DFA /* style_predict_f16_256.tflite */; };
 		969C8F3B2BC1893C00526DFA /* StyleTranfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F3A2BC1893C00526DFA /* StyleTranfer.swift */; };
 		969C8F3D2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F3C2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel */; };
-		969C8F432BC197BD00526DFA /* Net.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F422BC197BC00526DFA /* Net.mlmodel */; };
 		969C8F452BC19B9000526DFA /* DeepLabV3.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F442BC19B9000526DFA /* DeepLabV3.mlmodel */; };
 		969C8F492BC1AD1300526DFA /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 969C8F482BC1AD1300526DFA /* GoogleService-Info.plist */; };
 		969C8F4C2BC1ADAC00526DFA /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 969C8F4B2BC1ADAC00526DFA /* FirebaseDatabase */; };
@@ -29,7 +28,6 @@
 		969C8F562BC1ADAC00526DFA /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 969C8F552BC1ADAC00526DFA /* FirebaseStorage */; };
 		969C8F582BC1ADAC00526DFA /* FirebaseStorageCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 969C8F572BC1ADAC00526DFA /* FirebaseStorageCombine-Community */; };
 		969C8F5A2BC1B01000526DFA /* PhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F592BC1B01000526DFA /* PhotoView.swift */; };
-		96F306CA2BC1CF8F00770FE5 /* u2net.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 96F306C92BC1CF8F00770FE5 /* u2net.mlmodel */; };
 		96F306CC2BC1CF9600770FE5 /* Seg.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F306CB2BC1CF9600770FE5 /* Seg.swift */; };
 		96F306CF2BC1D38700770FE5 /* BackgroundRemoval in Frameworks */ = {isa = PBXBuildFile; productRef = 96F306CE2BC1D38700770FE5 /* BackgroundRemoval */; };
 /* End PBXBuildFile section */
@@ -47,11 +45,9 @@
 		969C8F332BC1866600526DFA /* style_predict_f16_256.tflite */ = {isa = PBXFileReference; lastKnownFileType = file; path = style_predict_f16_256.tflite; sourceTree = "<group>"; };
 		969C8F3A2BC1893C00526DFA /* StyleTranfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleTranfer.swift; sourceTree = "<group>"; };
 		969C8F3C2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = fast_neural_style_mosaic.mlmodel; sourceTree = "<group>"; };
-		969C8F422BC197BC00526DFA /* Net.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = Net.mlmodel; sourceTree = "<group>"; };
 		969C8F442BC19B9000526DFA /* DeepLabV3.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = DeepLabV3.mlmodel; sourceTree = "<group>"; };
 		969C8F482BC1AD1300526DFA /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		969C8F592BC1B01000526DFA /* PhotoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoView.swift; sourceTree = "<group>"; };
-		96F306C92BC1CF8F00770FE5 /* u2net.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = u2net.mlmodel; sourceTree = "<group>"; };
 		96F306CB2BC1CF9600770FE5 /* Seg.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Seg.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -96,10 +92,8 @@
 				969C8F1F2BC1826200526DFA /* MistalApp.swift */,
 				969C8F212BC1826200526DFA /* ContentView.swift */,
 				969C8F3C2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel */,
-				969C8F422BC197BC00526DFA /* Net.mlmodel */,
 				969C8F482BC1AD1300526DFA /* GoogleService-Info.plist */,
 				969C8F592BC1B01000526DFA /* PhotoView.swift */,
-				96F306C92BC1CF8F00770FE5 /* u2net.mlmodel */,
 				969C8F3A2BC1893C00526DFA /* StyleTranfer.swift */,
 				96F306CB2BC1CF9600770FE5 /* Seg.swift */,
 				969C8F442BC19B9000526DFA /* DeepLabV3.mlmodel */,
@@ -220,10 +214,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				969C8F3D2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel in Sources */,
-				969C8F432BC197BD00526DFA /* Net.mlmodel in Sources */,
 				969C8F222BC1826200526DFA /* ContentView.swift in Sources */,
 				969C8F202BC1826200526DFA /* MistalApp.swift in Sources */,
-				96F306CA2BC1CF8F00770FE5 /* u2net.mlmodel in Sources */,
 				96F306CC2BC1CF9600770FE5 /* Seg.swift in Sources */,
 				969C8F2E2BC1829100526DFA /* Drawing.swift in Sources */,
 				969C8F3B2BC1893C00526DFA /* StyleTranfer.swift in Sources */,
