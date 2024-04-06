@@ -10,6 +10,11 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         TabView {
+            PhotosView()
+                .tabItem {
+                    Image(systemName: "photo")
+                    Text("Photo viewing")
+                }
             CanvasDrawingExample()
                 .tabItem {
                     Image(systemName: "pencil")
@@ -22,11 +27,7 @@ struct ContentView: View {
                     Text("Transfer")
                 }
             
-            PhotosView()
-                .tabItem {
-                    Image(systemName: "photo")
-                    Text("Photo viewing")
-                }
+
             ContentView6()
                 .tabItem {
                     Image(systemName: "photo")

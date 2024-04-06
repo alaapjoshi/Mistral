@@ -1,21 +1,51 @@
-//
-//  Drawing.swift
-//  Mistal
-//
-//  Created by Alaap Joshi on 4/6/24.
 import SwiftUI
 import UIKit
 import FirebaseStorage
-
-
 
 struct Line {
     var points: [CGPoint]
     var color: Color
 }
 
-struct CanvasDrawingExample: View {
+struct DrawingCanvas: View {
+    @Binding var lines: [Line]
+    @Binding var selectedColor: Color
+    @Binding var brushSize: CGFloat
+    @Binding var eraserMode: Bool
     
+    var body: some View {
+        ZStack {
+            Color.white
+            Canvas { ctx, size in
+                for line in lines {
+                    var path = Path()
+                    path.addLines(line.points)
+                    
+                    ctx.stroke(path, with: .color(line.color), style: StrokeStyle(lineWidth: eraserMode ? brushSize * 1 : brushSize, lineCap: .round, lineJoin: .round))
+                }
+            }
+            .gesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .local)
+                    .onChanged({ value in
+                        let position = value.location
+                        
+                        if value.translation == .zero {
+                            lines.append(Line(points: [position], color: eraserMode ? .white : selectedColor))
+                        } else {
+                            guard let lastIdx = lines.indices.last else {
+                                return
+                            }
+                            
+                            lines[lastIdx].points.append(position)
+                        }
+                    })
+            )
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
+struct CanvasDrawingExample: View {
     @State private var lines: [Line] = []
     @State private var selectedColor = Color.orange
     @State private var brushSize: CGFloat = 5
@@ -23,33 +53,8 @@ struct CanvasDrawingExample: View {
     
     var body: some View {
         VStack {
-            ZStack {
-                Color.white
-                Canvas { ctx, size in
-                    for line in lines {
-                        var path = Path()
-                        path.addLines(line.points)
-                        
-                        ctx.stroke(path, with: .color(line.color), style: StrokeStyle(lineWidth: eraserMode ? brushSize * 1 : brushSize, lineCap: .round, lineJoin: .round))
-                    }
-                }
-                .gesture(
-                    DragGesture(minimumDistance: 0, coordinateSpace: .local)
-                        .onChanged({ value in
-                            let position = value.location
-                            
-                            if value.translation == .zero {
-                                lines.append(Line(points: [position], color: eraserMode ? .white : selectedColor))
-                            } else {
-                                guard let lastIdx = lines.indices.last else {
-                                    return
-                                }
-                                
-                                lines[lastIdx].points.append(position)
-                            }
-                        })
-                )
-            }
+            DrawingCanvas(lines: $lines, selectedColor: $selectedColor, brushSize: $brushSize, eraserMode: $eraserMode)
+                .frame(maxHeight: 300) // Adjust the height of the canvas
             
             HStack {
                 Button(action: {
@@ -79,7 +84,6 @@ struct CanvasDrawingExample: View {
                         .padding()
                 }
                 
-
             }
             
             ColorPicker("Color", selection: $selectedColor)
@@ -92,19 +96,12 @@ struct CanvasDrawingExample: View {
         }
     }
     
-    func saveDrawing() {
-        guard let view = UIApplication.shared.windows.first?.rootViewController?.view else {
-            return
-        }
-        let image = UIImage(view: view)
-        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
-    }
-
     func sendDrawing() {
         guard let view = UIApplication.shared.windows.first?.rootViewController?.view else {
             return
         }
-        let image = UIImage(view: view)
+        
+        let drawingImage = takeScreenshot(of: view)
         
         // Create a unique filename for the image
         let imageName = "\(UUID().uuidString).jpg"
@@ -116,7 +113,7 @@ struct CanvasDrawingExample: View {
         let imageRef = storageRef.child("images/\(imageName)")
         
         // Convert image to data
-        if let imageData = image.jpegData(compressionQuality: 0.8) {
+        if let imageData = drawingImage.jpegData(compressionQuality: 0.8) {
             // Upload the image data to Firebase Storage
             imageRef.putData(imageData, metadata: nil) { metadata, error in
                 guard let _ = metadata else {
@@ -142,15 +139,14 @@ struct CanvasDrawingExample: View {
             }
         }
     }
-
-}
-
-extension UIImage {
-    convenience init(view: UIView) {
-        UIGraphicsBeginImageContextWithOptions(view.bounds.size, view.isOpaque, 0.0)
-        view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
-        let image = UIGraphicsGetImageFromCurrentImageContext()
-        UIGraphicsEndImageContext()
-        self.init(cgImage: (image?.cgImage)!)
+    
+    func takeScreenshot(of view: UIView) -> UIImage {
+        let renderer = UIGraphicsImageRenderer(size: view.bounds.size)
+        let image = renderer.image { ctx in
+            view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+        }
+        return image
     }
+
 }
+

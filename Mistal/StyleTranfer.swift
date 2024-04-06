@@ -25,7 +25,7 @@ struct ContentView2: View {
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .padding()
-                
+
                 Button("Stylize") {
                     stylizeImage()
                 }
@@ -36,7 +36,7 @@ struct ContentView2: View {
                 }
                 .padding()
             }
-            
+
             if let stylizedImage = stylizedImage {
                 Image(uiImage: stylizedImage)
                     .resizable()
@@ -48,10 +48,10 @@ struct ContentView2: View {
             ImagePicker(image: self.$capturedImage)
         }
     }
-    
+
     func stylizeImage() {
         guard let image = capturedImage else { return }
-        
+
         if let ciImage = CIImage(image: image) {
             let vnModel = try! VNCoreMLModel(for: model)
             let request = VNCoreMLRequest(model: vnModel) { request, error in
@@ -59,19 +59,20 @@ struct ContentView2: View {
                       let firstResult = results.first else {
                     return
                 }
-                
+
                 let pixelBuffer = firstResult.pixelBuffer
-                if let cgImage = CGImage.create(pixelBuffer: pixelBuffer) {
+                if let cgImage = CGImage.create(pixelBuffer: pixelBuffer, orientation: image.imageOrientation) {
                     self.stylizedImage = UIImage(cgImage: cgImage)
                 }
+                // Set capturedImage to nil after processing to prevent original photo from displaying
+                self.capturedImage = nil
             }
             let handler = VNImageRequestHandler(ciImage: ciImage, options: [:])
             try! handler.perform([request])
         }
     }
+
 }
-
-
 
 struct ImagePicker: UIViewControllerRepresentable {
     @Binding var image: UIImage?
@@ -107,10 +108,15 @@ struct ImagePicker: UIViewControllerRepresentable {
 
     }
 }
+
 extension CGImage {
-    static func create(pixelBuffer: CVPixelBuffer) -> CGImage? {
+    static func create(pixelBuffer: CVPixelBuffer, orientation: UIImage.Orientation) -> CGImage? {
         let ciImage = CIImage(cvPixelBuffer: pixelBuffer)
         let context = CIContext()
-        return context.createCGImage(ciImage, from: ciImage.extent)
+        guard let cgImage = context.createCGImage(ciImage, from: ciImage.extent) else {
+            return nil
+        }
+
+        return cgImage
     }
 }

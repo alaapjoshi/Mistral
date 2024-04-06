@@ -3,6 +3,7 @@
 //  Mistal
 //
 //  Created by Alaap Joshi on 4/6/24.
+
 import SwiftUI
 import BackgroundRemoval
 
@@ -10,6 +11,7 @@ struct ContentView6: View {
     @State private var image: UIImage?
     @State private var outputImage: UIImage?
     @State private var showingImagePicker = false
+    @State private var errorMessage: String?
 
     var body: some View {
         VStack {
@@ -19,7 +21,7 @@ struct ContentView6: View {
                     .scaledToFit()
                     .padding()
             } else {
-                Text("No image selected")
+                Text(errorMessage ?? "No image selected")
                     .padding()
             }
 
@@ -41,15 +43,16 @@ struct ContentView6: View {
         // Remove background from the image
         do {
             // Get the output image with removed background
-            var outputImage = try backgroundRemoval.removeBackground(image: image)
+            let outputImage = try backgroundRemoval.removeBackground(image: image)
 
             // Apply white color filter to make the object white
-            outputImage = applyWhiteColorFilter(to: outputImage)
+            let processedImage = applyWhiteColorFilter(to: outputImage)
 
             // Set the processed image to outputImage
-            self.outputImage = outputImage
+            self.outputImage = processedImage
         } catch {
-            print(error)
+            self.errorMessage = "Error: \(error.localizedDescription)"
+            print("Error processing image: \(error.localizedDescription)")
         }
     }
 
