@@ -1,116 +1,101 @@
 import SwiftUI
-import FirebaseStorage
 
-// Model to hold image data
-struct ImageData: Identifiable {
-    let id = UUID()
-    let url: String
-}
-
-// Function to generate random author names
-func generateRandomAuthorName() -> String {
-    let authorNames = ["John Doe", "Jane Smith", "Alice Johnson", "Bob Williams", "Emily Brown"]
-    return authorNames.randomElement() ?? "Unknown Author"
+private struct GalleryPhoto: Identifiable {
+  let id = UUID()
+  let url: URL
 }
 
 struct PhotosView: View {
-    @State private var imageDatas: [ImageData] = []
-    
-    // Function to fetch image URLs from Firebase Storage
-    func fetchImageURLs() {
-        let storageRef = Storage.storage().reference().child("images")
-        
-        storageRef.listAll { (result, error) in
-            if let error = error {
-                print("Error fetching image URLs: \(error.localizedDescription)")
-                return
-            }
-            
-            guard let items = result?.items else {
-                print("No items found in storage")
-                return
-            }
-            
-            for item in items {
-                item.downloadURL { (url, error) in
-                    if let error = error {
-                        print("Error fetching download URL: \(error.localizedDescription)")
-                        return
-                    }
-                    
-                    if let url = url?.absoluteString {
-                        DispatchQueue.main.async {
-                            imageDatas.append(ImageData(url: url))
-                        }
-                    }
+  @State private var photos: [GalleryPhoto] = []
+
+  var body: some View {
+    NavigationView {
+      ScrollView {
+        LazyVStack(spacing: Theme.inset) {
+          ForEach(photos) { photo in
+            NavigationLink {
+              PhotoDetailView(url: photo.url, author: randomAuthor())
+            } label: {
+              VStack(spacing: 0) {
+                GalleryImage(url: photo.url, author: randomAuthor())
+
+                HStack {
+                  Text("Views: \(Int.random(in: 100...100_000))")
+                  Spacer()
+                  Text("❤️ \(Int.random(in: 1...100))")
                 }
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .padding(Theme.inset)
+              }
+              .background(Theme.roundedSurface())
             }
+            .buttonStyle(.plain)
+          }
         }
+        .padding(Theme.inset)
+      }
+      .background(Theme.background.ignoresSafeArea())
+      .navigationTitle("Photos")
     }
-    
-    var body: some View {
-        NavigationView {
-            ScrollView {
-                LazyVStack {
-                    ForEach(imageDatas) { imageData in
-                        NavigationLink(destination: DisplayImageView(imageURL: imageData.url, author: generateRandomAuthorName())) {
-                            VStack {
-                                AsyncImage(url: URL(string: imageData.url)) { image in
-                                    image
-                                        .resizable()
-                                        .aspectRatio(contentMode: .fit)
-                                        .clipped() // Ensure the image stays within its frame
-                                        .background(Color.clear) // Clear background color
-                                } placeholder: {
-                                    ProgressView()
-                                }
-                                .overlay(Text(generateRandomAuthorName()).foregroundColor(.red).padding(8), alignment: .topLeading)
-                                
-                                // View and heart emojis with random numbers
-                                HStack {
-                                    Text("Views: \(Int.random(in: 100...100000)) ")
-                                    Spacer()
-                                    Text("❤️ \(Int.random(in: 1...100))")
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            .navigationTitle("Photos")
+    .onAppear(perform: fetchPhotos)
+  }
+
+  private func fetchPhotos() {
+    GalleryStorage.images.listAll { result, _ in
+      guard let items = result?.items else { return }
+      for item in items {
+        item.downloadURL { url, _ in
+          guard let url else { return }
+          DispatchQueue.main.async {
+            photos.append(GalleryPhoto(url: url))
+          }
         }
-        .onAppear {
-            fetchImageURLs()
-        }
+      }
     }
+  }
+
+  private func randomAuthor() -> String {
+    let names = ["John Doe", "Jane Smith", "Alice Johnson", "Bob Williams", "Emily Brown"]
+    return names.randomElement() ?? "Unknown Author"
+  }
 }
 
-struct DisplayImageView: View {
-    var imageURL: String
-    var author: String
-    
-    var body: some View {
-        VStack {
-            Text("Uploaded Image")
-                .font(.title)
-                .padding()
-            
-            AsyncImage(url: URL(string: imageURL)) { image in
-                image
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .clipped() // Ensure the image stays within its frame
-                    .background(Color.clear) // Clear background color
-            } placeholder: {
-                ProgressView()
-            }
-            .overlay(Text(author).foregroundColor(.red).padding(8), alignment: .topLeading)
-        }
+private struct PhotoDetailView: View {
+  let url: URL
+  let author: String
+
+  var body: some View {
+    VStack(spacing: Theme.inset) {
+      Text("Uploaded Image")
+        .font(.title)
+      GalleryImage(url: url, author: author)
     }
+    .padding(Theme.inset)
+    .frame(maxWidth: .infinity, maxHeight: .infinity)
+    .background(Theme.background.ignoresSafeArea())
+  }
 }
 
-struct PhotosView_Previews: PreviewProvider {
-    static var previews: some View {
-        PhotosView()
+private struct GalleryImage: View {
+  let url: URL
+  let author: String
+
+  var body: some View {
+    AsyncImage(url: url) { image in
+      image.resizable().scaledToFit()
+    } placeholder: {
+      ProgressView()
     }
+    .frame(maxWidth: .infinity)
+    .clipShape(RoundedRectangle(cornerRadius: Theme.radius))
+    .overlay(alignment: .topLeading) {
+      Text(author)
+        .font(.caption.weight(.semibold))
+        .foregroundStyle(.primary)
+        .padding(Theme.compactInset)
+        .background(.regularMaterial, in: Capsule())
+        .padding(Theme.compactInset)
+    }
+  }
 }

@@ -1,39 +1,20 @@
-//
-//  ContentView.swift
-//  Mistal
-//
-//  Created by Alaap Joshi on 4/6/24.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        TabView {
-            PhotosView()
-                .tabItem {
-                    Image(systemName: "photo")
-                    Text("Photo viewing")
-                }
-            CanvasDrawingExample()
-                .tabItem {
-                    Image(systemName: "pencil")
-                    Text("Art")
-                }
-            
-            ContentView2()
-                .tabItem {
-                    Image(systemName: "photo")
-                    Text("Transfer")
-                }
-            
+  var body: some View {
+    TabView {
+      PhotosView()
+        .tabItem { Label("Photo viewing", systemImage: "photo") }
 
-            ContentView6()
-                .tabItem {
-                    Image(systemName: "photo")
-                    Text("Photo viewing")
-                }
-        }
+      DrawingView()
+        .tabItem { Label("Art", systemImage: "pencil") }
+
+      StyleTransferView()
+        .tabItem { Label("Transfer", systemImage: "photo") }
+
+      SegmentationView()
+        .tabItem { Label("Photo viewing", systemImage: "photo") }
     }
-    
+    .tint(Theme.accent)
+  }
 }

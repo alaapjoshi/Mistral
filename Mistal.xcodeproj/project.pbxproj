@@ -16,7 +16,7 @@
 		969C8F352BC1866600526DFA /* style_transfer_quantized_384.tflite in Resources */ = {isa = PBXBuildFile; fileRef = 969C8F312BC1866600526DFA /* style_transfer_quantized_384.tflite */; };
 		969C8F362BC1866600526DFA /* style_predict_quantized_256.tflite in Resources */ = {isa = PBXBuildFile; fileRef = 969C8F322BC1866600526DFA /* style_predict_quantized_256.tflite */; };
 		969C8F372BC1866600526DFA /* style_predict_f16_256.tflite in Resources */ = {isa = PBXBuildFile; fileRef = 969C8F332BC1866600526DFA /* style_predict_f16_256.tflite */; };
-		969C8F3B2BC1893C00526DFA /* StyleTranfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F3A2BC1893C00526DFA /* StyleTranfer.swift */; };
+		969C8F3B2BC1893C00526DFA /* StyleTransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F3A2BC1893C00526DFA /* StyleTransferView.swift */; };
 		969C8F3D2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F3C2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel */; };
 		969C8F452BC19B9000526DFA /* DeepLabV3.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F442BC19B9000526DFA /* DeepLabV3.mlmodel */; };
 		969C8F492BC1AD1300526DFA /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 969C8F482BC1AD1300526DFA /* GoogleService-Info.plist */; };
@@ -28,8 +28,11 @@
 		969C8F562BC1ADAC00526DFA /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 969C8F552BC1ADAC00526DFA /* FirebaseStorage */; };
 		969C8F582BC1ADAC00526DFA /* FirebaseStorageCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 969C8F572BC1ADAC00526DFA /* FirebaseStorageCombine-Community */; };
 		969C8F5A2BC1B01000526DFA /* PhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969C8F592BC1B01000526DFA /* PhotoView.swift */; };
-		96F306CC2BC1CF9600770FE5 /* Seg.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F306CB2BC1CF9600770FE5 /* Seg.swift */; };
+		96F306CC2BC1CF9600770FE5 /* SegmentationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F306CB2BC1CF9600770FE5 /* SegmentationView.swift */; };
 		96F306CF2BC1D38700770FE5 /* BackgroundRemoval in Frameworks */ = {isa = PBXBuildFile; productRef = 96F306CE2BC1D38700770FE5 /* BackgroundRemoval */; };
+		016004F463E94730AEABBB29 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5878BC2E8A5145C485C59374 /* Theme.swift */; };
+		3462DC84BF7C4A5CAB6DEFE2 /* GalleryStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AE9DF2501474104A6D57CB1 /* GalleryStorage.swift */; };
+		C8EDC34D2EE349EDB7F31F3D /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F23D1F8C384C6096020A0A /* ImagePicker.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,12 +46,15 @@
 		969C8F312BC1866600526DFA /* style_transfer_quantized_384.tflite */ = {isa = PBXFileReference; lastKnownFileType = file; path = style_transfer_quantized_384.tflite; sourceTree = "<group>"; };
 		969C8F322BC1866600526DFA /* style_predict_quantized_256.tflite */ = {isa = PBXFileReference; lastKnownFileType = file; path = style_predict_quantized_256.tflite; sourceTree = "<group>"; };
 		969C8F332BC1866600526DFA /* style_predict_f16_256.tflite */ = {isa = PBXFileReference; lastKnownFileType = file; path = style_predict_f16_256.tflite; sourceTree = "<group>"; };
-		969C8F3A2BC1893C00526DFA /* StyleTranfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleTranfer.swift; sourceTree = "<group>"; };
+		969C8F3A2BC1893C00526DFA /* StyleTransferView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StyleTransferView.swift; sourceTree = "<group>"; };
 		969C8F3C2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = fast_neural_style_mosaic.mlmodel; sourceTree = "<group>"; };
 		969C8F442BC19B9000526DFA /* DeepLabV3.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = DeepLabV3.mlmodel; sourceTree = "<group>"; };
 		969C8F482BC1AD1300526DFA /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		969C8F592BC1B01000526DFA /* PhotoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoView.swift; sourceTree = "<group>"; };
-		96F306CB2BC1CF9600770FE5 /* Seg.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Seg.swift; sourceTree = "<group>"; };
+		96F306CB2BC1CF9600770FE5 /* SegmentationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentationView.swift; sourceTree = "<group>"; };
+		5878BC2E8A5145C485C59374 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		0AE9DF2501474104A6D57CB1 /* GalleryStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryStorage.swift; sourceTree = "<group>"; };
+		D1F23D1F8C384C6096020A0A /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,12 +96,15 @@
 			isa = PBXGroup;
 			children = (
 				969C8F1F2BC1826200526DFA /* MistalApp.swift */,
+				5878BC2E8A5145C485C59374 /* Theme.swift */,
+				0AE9DF2501474104A6D57CB1 /* GalleryStorage.swift */,
+				D1F23D1F8C384C6096020A0A /* ImagePicker.swift */,
 				969C8F212BC1826200526DFA /* ContentView.swift */,
 				969C8F3C2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel */,
 				969C8F482BC1AD1300526DFA /* GoogleService-Info.plist */,
 				969C8F592BC1B01000526DFA /* PhotoView.swift */,
-				969C8F3A2BC1893C00526DFA /* StyleTranfer.swift */,
-				96F306CB2BC1CF9600770FE5 /* Seg.swift */,
+				969C8F3A2BC1893C00526DFA /* StyleTransferView.swift */,
+				96F306CB2BC1CF9600770FE5 /* SegmentationView.swift */,
 				969C8F442BC19B9000526DFA /* DeepLabV3.mlmodel */,
 				969C8F2D2BC1829100526DFA /* Drawing.swift */,
 				969C8F2F2BC1866600526DFA /* model */,
@@ -214,11 +223,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				969C8F3D2BC189A200526DFA /* fast_neural_style_mosaic.mlmodel in Sources */,
+				016004F463E94730AEABBB29 /* Theme.swift in Sources */,
+				3462DC84BF7C4A5CAB6DEFE2 /* GalleryStorage.swift in Sources */,
+				C8EDC34D2EE349EDB7F31F3D /* ImagePicker.swift in Sources */,
 				969C8F222BC1826200526DFA /* ContentView.swift in Sources */,
 				969C8F202BC1826200526DFA /* MistalApp.swift in Sources */,
-				96F306CC2BC1CF9600770FE5 /* Seg.swift in Sources */,
+				96F306CC2BC1CF9600770FE5 /* SegmentationView.swift in Sources */,
 				969C8F2E2BC1829100526DFA /* Drawing.swift in Sources */,
-				969C8F3B2BC1893C00526DFA /* StyleTranfer.swift in Sources */,
+				969C8F3B2BC1893C00526DFA /* StyleTransferView.swift in Sources */,
 				969C8F452BC19B9000526DFA /* DeepLabV3.mlmodel in Sources */,
 				969C8F5A2BC1B01000526DFA /* PhotoView.swift in Sources */,
 			);

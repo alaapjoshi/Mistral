@@ -1,21 +1,15 @@
-//
-//  MistalApp.swift
-//  Mistal
-//
-//  Created by Alaap Joshi on 4/6/24.
-//
-
+import FirebaseCore
 import SwiftUI
-import Firebase
 
 @main
 struct MistalApp: App {
-    init() {
-        FirebaseApp.configure()
+  init() {
+    FirebaseApp.configure()
+  }
+
+  var body: some Scene {
+    WindowGroup {
+      ContentView()
     }
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
-    }
+  }
 }
