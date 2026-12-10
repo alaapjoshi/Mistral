@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Xcode local state and generated output
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcresult
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision
